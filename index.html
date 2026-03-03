@@ -3,46 +3,204 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ByOlisJo • Enlace Único</title>
-  <meta name="description" content="Mini landing minimalista de ByOlisJo con accesos directos." />
+  <title>ByOlisJo – Contabilidad Estratégica & IA</title>
+  <meta name="description" content="Consultoría financiera estratégica potenciada por Inteligencia Artificial para negocios que buscan escalabilidad y rentabilidad." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind for Layout (v3.4.1) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#f7f2ea',
+            brand: '#a88a5b',
+            foreground: '#2b2a29',
+            muted: '#6f6b66',
+            accent: '#E0F57A',
+          },
+          fontFamily: {
+            headline: ['Literata', 'serif'],
+            body: ['PT Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root{ --bg:#f7f2ea; --card:#ffffff; --text:#2b2a29; --muted:#6f6b66; --brand:#a88a5b; }
-    *{box-sizing:border-box} html,body{height:100%}
-    body{ margin:0; font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
-      color:var(--text);
-      background: radial-gradient(900px 600px at 100% -20%, #efe6d9 0%, transparent 55%),
-                 radial-gradient(800px 500px at -20% 120%, #efe8de 0%, transparent 55%), var(--bg); }
-    .wrap{min-height:100%; display:flex; align-items:center; justify-content:center; padding:32px}
-    .card{ width:min(520px, 92vw); background:var(--card); border-radius:24px; padding:28px;
-      box-shadow:0 10px 35px rgba(0,0,0,.06); border:1px solid #ece7df; }
-    .logo{display:flex; align-items:center; gap:12px; margin-bottom:8px; font-weight:800; letter-spacing:.2px; font-size:22px}
-    .badge{width:36px; height:36px; border-radius:12px; background:linear-gradient(135deg, var(--brand), #d7c2a0); box-shadow:0 8px 24px rgba(168,138,91,.35)}
-    .sub{color:var(--muted); font-size:14px; margin-bottom:18px}
-    .btn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:14px 16px;
-      border-radius:14px; border:1px solid #e9e2d7; background:#fff; color:var(--text); text-decoration:none; font-weight:600; transition:all .2s ease; }
-    .btn:hover{transform:translateY(-1px); border-color:#e0d7ca}
-    .btn.primary{background:linear-gradient(180deg,#fff6e7,#fff); border-color:#eadfce}
-    .note{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
-    .grid{display:grid; gap:10px}
-    @media (min-width:520px){ .grid{gap:12px} }
-    footer{margin-top:18px; text-align:center; color:#8a6e3e; font-size:12px}
+    body { background-color: #f7f2ea; color: #2b2a29; font-family: 'PT Sans', sans-serif; }
+    .luxury-shadow { box-shadow: 0 10px 35px rgba(0,0,0,.06); }
+    .btn-luxury { background: #E0F57A; color: #1c1c1c; transition: all 0.3s ease; }
+    .btn-luxury:hover { background: #d4e968; transform: translateY(-2px); }
+    section { scroll-margin-top: 80px; }
   </style>
 </head>
-<body>
-  <main class="wrap">
-    <section class="card">
-      <div class="logo"><div class="badge"></div> ByOlisJo</div>
-      <p class="sub">Tu acceso directo a WhatsApp, sitio web y herramientas.</p>
-      <div class="grid">
-        <a class="btn primary" href="https://wa.me/17867798675?text=Hola%20Olis%2C%20quiero%20saber%20m%C3%A1s" target="_blank" rel="noopener">📱 WhatsApp</a>
-        <a class="btn" href="https://byolisjo.com/" target="_blank" rel="noopener">🌐 Sitio web</a>
-        <a class="btn" href="#" onclick="alert('Próximamente: enlace a tu perfil de Canva'); return false;">🎨 Canva (próximamente)</a>
-        <a class="btn" href="#" onclick="alert('Próximamente: enlace a tu app destacada'); return false;">🛠 App destacada (próximamente)</a>
+<body class="font-body antialiased">
+
+  <!-- Header/Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm border-b border-[#ece7df]">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center max-w-5xl">
+      <a href="#inicio" class="font-headline font-bold text-xl text-foreground">ByOlisJo</a>
+      <div class="hidden md:flex space-x-8 text-sm font-medium">
+        <a href="#sobre-mi" class="hover:text-brand transition-colors">Sobre mí</a>
+        <a href="#servicios" class="hover:text-brand transition-colors">Servicios</a>
+        <a href="#herramientas" class="hover:text-brand transition-colors">Herramientas</a>
+        <a href="#contacto" class="hover:text-brand transition-colors">Contacto</a>
       </div>
-      <p class="note">Tip: guarda este enlace en tu bio de Instagram.</p>
-      <footer>© <span id="y"></span> ByOlisJo</footer>
-    </section>
-  </main>
-  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+      <a href="https://wa.me/17867798675" class="btn-luxury px-5 py-2 rounded-lg text-sm font-bold">WhatsApp</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="pt-32 pb-20 px-6">
+    <div class="container mx-auto max-w-4xl text-center">
+      <h1 class="font-headline text-4xl md:text-6xl font-bold leading-tight mb-6">
+        Contabilidad Estratégica con IA para negocios que buscan <span class="text-brand">rentabilidad</span> y estructura.
+      </h1>
+      <p class="text-lg md:text-xl text-muted mb-10 max-w-2xl mx-auto">
+        Optimizo tu estructura financiera e implemento sistemas de IA para que tu negocio crezca sobre bases sólidas, decisiones basadas en datos y eficiencia fiscal.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#servicios" class="btn-luxury px-8 py-4 rounded-xl font-bold text-lg">Ver Servicios Estratégicos</a>
+        <a href="#contacto" class="border border-brand text-brand hover:bg-brand hover:text-white px-8 py-4 rounded-xl font-bold text-lg transition-all">Solicitar Diagnóstico</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="sobre-mi" class="py-20 bg-white/50">
+    <div class="container mx-auto max-w-5xl px-6 flex flex-col md:flex-row items-center gap-12">
+      <div class="w-full md:w-1/3">
+        <img src="https://i.postimg.cc/JnNpRgQY/olis-perfil.png" alt="Olis Acosta" class="rounded-2xl border-4 border-brand/20 luxury-shadow w-full grayscale hover:grayscale-0 transition-all duration-700">
+      </div>
+      <div class="w-full md:w-2/3">
+        <h2 class="font-headline text-3xl font-bold mb-6 text-brand">Soy Olis, Consultora Estratégica con Formación en Finanzas</h2>
+        <p class="text-lg text-foreground/80 leading-relaxed mb-6">
+          Mi enfoque no es solo llevar números, sino construir la arquitectura financiera de tu negocio. Utilizo la Inteligencia Artificial para automatizar reportes, detectar fugas de capital y diseñar estrategias fiscales que te permitan escalar con total claridad y criterio profesional.
+        </p>
+        <p class="text-lg text-foreground/80 leading-relaxed">
+          Trabajo con negocios que necesitan estructura real para crecer con claridad, integrando IA de forma coherente para tomar decisiones basadas en criterio financiero sólido.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="servicios" class="py-20 px-6">
+    <div class="container mx-auto max-w-5xl">
+      <div class="text-center mb-16">
+        <h2 class="font-headline text-4xl font-bold mb-4">Servicios Estratégicos</h2>
+        <p class="text-muted">Arquitectura financiera diseñada para la escalabilidad.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Service 1 -->
+        <div class="bg-white p-8 rounded-2xl luxury-shadow border border-[#ece7df] hover:border-brand/30 transition-all">
+          <div class="w-12 h-12 bg-accent rounded-xl flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          </div>
+          <h3 class="font-headline text-xl font-bold mb-4">Estrategia Fiscal y Contable</h3>
+          <p class="text-muted text-sm">Diseño de la estructura óptima para tu negocio, asegurando cumplimiento y maximizando el ahorro fiscal legal mediante un análisis profundo.</p>
+        </div>
+        <!-- Service 2 -->
+        <div class="bg-white p-8 rounded-2xl luxury-shadow border border-[#ece7df] hover:border-brand/30 transition-all">
+          <div class="w-12 h-12 bg-accent rounded-xl flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          </div>
+          <h3 class="font-headline text-xl font-bold mb-4">Reportes Financieros con IA</h3>
+          <p class="text-muted text-sm">Implementación de tableros de control automatizados que traducen tus datos contables en información estratégica en tiempo real.</p>
+        </div>
+        <!-- Service 3 -->
+        <div class="bg-white p-8 rounded-2xl luxury-shadow border border-[#ece7df] hover:border-brand/30 transition-all">
+          <div class="w-12 h-12 bg-accent rounded-xl flex items-center justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h3 class="font-headline text-xl font-bold mb-4">Optimización de Costos</h3>
+          <p class="text-muted text-sm">Análisis de márgenes mediante IA para identificar oportunidades de eficiencia y aumentar la rentabilidad neta de tu operación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Section -->
+  <section id="herramientas" class="py-20 bg-[#ece7df]/30 px-6">
+    <div class="container mx-auto max-w-5xl">
+      <div class="text-center mb-16">
+        <h2 class="font-headline text-4xl font-bold mb-4">Financial IA Toolbox</h2>
+        <p class="text-muted">Herramientas que integran tecnología y criterio financiero.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-xl text-center luxury-shadow border border-[#ece7df]">
+          <span class="font-bold text-brand block mb-2">QuickBooks</span>
+          <span class="text-xs text-muted">Gestión Contable</span>
+        </div>
+        <div class="bg-white p-6 rounded-xl text-center luxury-shadow border border-[#ece7df]">
+          <span class="font-bold text-brand block mb-2">Custom GPTs</span>
+          <span class="text-xs text-muted">Consultoría IA</span>
+        </div>
+        <div class="bg-white p-6 rounded-xl text-center luxury-shadow border border-[#ece7df]">
+          <span class="font-bold text-brand block mb-2">ManyChat</span>
+          <span class="text-xs text-muted">Automatización CRM</span>
+        </div>
+        <div class="bg-white p-6 rounded-xl text-center luxury-shadow border border-[#ece7df]">
+          <span class="font-bold text-brand block mb-2">Fathom</span>
+          <span class="text-xs text-muted">Business Intel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact/Diagnosis Section -->
+  <section id="contacto" class="py-20 px-6 bg-brand text-white">
+    <div class="container mx-auto max-w-3xl text-center">
+      <h2 class="font-headline text-4xl font-bold mb-6">Solicita tu Evaluación Estratégica</h2>
+      <p class="text-lg mb-10 opacity-90">Revisaremos tu modelo actual, tus activos financieros y la estructura de costos para identificar oportunidades reales de optimización.</p>
+
+      <form id="diag-form" class="space-y-6 text-left bg-white/10 p-8 rounded-2xl backdrop-blur-md border border-white/20">
+        <div>
+          <label class="block text-sm font-bold mb-2">Nombre Completo</label>
+          <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:border-accent" placeholder="Olis Acosta">
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-2">Correo Electrónico</label>
+          <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:border-accent" placeholder="byolisjo@gmail.com">
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-2">¿Cuál es tu principal desafío financiero hoy?</label>
+          <textarea id="challenge" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 h-32 focus:outline-none focus:border-accent" placeholder="Crecimiento, impuestos, flujo de caja..."></textarea>
+        </div>
+        <button type="submit" class="w-full bg-accent text-[#1c1c1c] font-bold py-4 rounded-xl text-lg hover:bg-white transition-all">Enviar Solicitud vía WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('diag-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const challenge = document.getElementById('challenge').value;
+      const text = `Hola Olis, me gustaría solicitar un Diagnóstico Estratégico.%0A%0A*Nombre:* ${name}%0A*Email:* ${email}%0A*Desafío:* ${challenge}`;
+      window.open(`https://wa.me/17867798675?text=${text}`, '_blank');
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-[#ece7df] text-center text-sm text-muted">
+    <div class="mb-6 flex justify-center space-x-6 grayscale opacity-60">
+      <a href="https://instagram.com/byolisjo" target="_blank" class="hover:grayscale-0 transition-all">Instagram</a>
+      <a href="https://www.linkedin.com/in/olis-acosta/" target="_blank" class="hover:grayscale-0 transition-all">LinkedIn</a>
+      <a href="https://wa.me/17867798675" target="_blank" class="hover:grayscale-0 transition-all">WhatsApp</a>
+    </div>
+    <p>© <span id="year"></span> ByOlisJo. Contabilidad Estratégica potenciada por IA.</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
